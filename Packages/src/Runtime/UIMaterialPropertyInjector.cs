@@ -407,10 +407,17 @@ namespace Coffee.UIExtensions
             return p;
         }
 
+        //In Unity 6.6, a callback after rebuilding Canvas may not apply the changed properties.
+        //he backup call updates the material after Animator and quickly ends if no changes are made.
+        private void LateUpdate()
+        {
+            InjectIfNeeded();
+        }
+
         protected virtual void InjectIfNeeded()
         {
             // Skip if not dirty.
-            if (!graphic || !_dirty || !canInject) return;
+            if (!_dirty || !graphic || !canInject) return;
             _dirty = false;
             Profiler.BeginSample("(MPI)[Injector] InjectIfNeeded");
 

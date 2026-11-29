@@ -408,7 +408,7 @@ namespace Coffee.UIExtensions
         }
 
         //In Unity 6.6, a callback after rebuilding Canvas may not apply the changed properties.
-        //he backup call updates the material after Animator and quickly ends if no changes are made.
+        //The backup call updates the material after Animator and quickly ends if no changes are made.
         private void LateUpdate()
         {
             InjectIfNeeded();
